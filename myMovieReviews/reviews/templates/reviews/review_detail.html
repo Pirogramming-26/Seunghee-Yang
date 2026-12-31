@@ -1,0 +1,24 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+
+<h2>{{ review.title }}</h2>
+
+<p>개봉년도: {{ review.year }}</p>
+
+<p>
+    감독:
+    <a href="{% url 'reviews:director_detail' review.director.pk %}">
+        {{ review.director.name }}
+    </a>
+</p>
+
+<p>주연: {{ review.actor }}</p>
+<p>장르: {{ review.genre }}</p>
+<p>별점: {{ review.rating }}</p>
+<p>러닝타임: {{ hours }}시간 {{ minutes }}분</p>
+
+<h3>리뷰 내용</h3>
+<p>{{ review.content }}</p>
+
+{% endblock %}
