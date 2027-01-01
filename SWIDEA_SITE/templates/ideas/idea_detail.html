@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Idea Detail</h2>
+
+<div class="idea_detail">
+    <div class="idea_image">
+        {% if idea.image %}
+            <img src="{{ idea.image.url }}" alt="{{ idea.title }}" style="width: 350px; height: auto;">
+        {% endif %}
+
+        <button class="star {% if starred %}active{% endif %}"
+            onclick="toggleStar(this, '{% url 'idea_star' idea.pk %}')">
+            ★
+        </button>
+    </div>
+
+    <div class="idea_info">
+        <h3>{{ idea.title }}</h3>
+
+        <p>1. 아이디어 관심도: {{ idea.interest }}</p>
+
+        <p>2. 예상 개발툴:
+            <a href="{% url 'devtool_detail' idea.devtool.pk %}">
+                {{ idea.devtool.name }}
+            </a>
+        </p>
+
+        <p>3. 아이디어 설명: {{ idea.content }}</p>
+    </div>
+</div>
+
+<hr>
+
+<div class="detail_buttons">
+    <form method="POST" action="{% url 'idea_delete' idea.pk %}">
+        {% csrf_token %}
+        <button type="submit">삭제</button>
+    </form>
+
+    <a href="{% url 'idea_list' %}">목록</a>
+    <a href="{% url 'idea_update' idea.pk %}">수정</a>
+</div>
+
+{% endblock %}
