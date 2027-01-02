@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Idea List</h2>
+<p>나의 아이디어를 관리해 보세요.</p>
+
+<form method="GET">
+    <select name="sort" onchange="this.form.submit()">
+        <option value="stars" {% if sort == 'stars' %}selected{% endif %}>
+            찜 많은순
+        </option>
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>
+            이름순
+        </option>
+        <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>
+            등록순
+        </option>
+        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>
+            최신순
+        </option>
+    </select>
+</form>
+
+<div class="idea_list">
+    {% for idea in ideas %}
+        <div class="idea_card">
+
+            <div class="idea_image">
+                {% if idea.image %}
+                    <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                {% endif %}
+
+                <button class="star {% if idea.pk in starred_ids %}active{% endif %}"
+                    onclick="toggleStar(this, '{% url 'idea_star' idea.pk %}')">
+                    ★
+                </button>
+            </div>
+
+            <h3>
+                <a href="{% url 'idea_detail' idea.pk %}">
+                    {{ idea.title }}
+                </a>
+            </h3>
+
+            <hr>
+
+            <p>예상 개발툴: {{ idea.devtool.name }}</p>
+
+            <p>
+                아이디어 관심도:
+                <button onclick="changeInterest('{{ idea.pk }}', '{% url 'idea_interest' idea.pk %}', 'minus')">-</button>
+
+                <span id="interest-{{ idea.pk }}">{{ idea.interest }}</span>
+
+                <button onclick="changeInterest('{{ idea.pk }}', '{% url 'idea_interest' idea.pk %}', 'plus')">+</button>
+            </p>
+
+        </div>
+    {% empty %}
+        <p>등록된 아이디어가 없습니다.</p>
+    {% endfor %}
+</div>
+{% endblock %}

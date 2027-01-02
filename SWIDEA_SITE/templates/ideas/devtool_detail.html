@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>DevTool Detail</h2>
+
+<h3>{{ devtool.name }}</h3>
+<p>종류: {{ devtool.kind }}</p>
+<p>개발툴 설명: {{ devtool.content }}</p>
+
+<hr>
+
+<h3>사용한 아이디어</h3>
+
+{% for idea in devtool.ideas.all %}
+    <p>
+        <a href="{% url 'idea_detail' idea.pk %}">
+            {{ idea.title }}
+        </a>
+    </p>
+{% empty %}
+    <p>등록된 아이디어가 없습니다.</p>
+{% endfor %}
+
+<hr>
+
+<div class="detail_buttons">
+    <form method="POST" action="{% url 'devtool_delete' devtool.pk %}">
+        {% csrf_token %}
+        <button type="submit">삭제</button>
+    </form>
+
+    <a href="{% url 'devtool_list' %}">목록</a>
+    <a href="{% url 'devtool_update' devtool.pk %}">수정</a>
+</div>
+
+{% endblock %}
